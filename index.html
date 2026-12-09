@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K9 Field Journal | Aero and Officer Mike: Police Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --navy: #1E3A5F;
+      --navy-dark: #132742;
+      --navy-soft: #EBF2FA;
+      --gold: #D99B26;
+      --gold-light: #FDF4DF;
+      --gold-dark: #AE7811;
+      --sage: #388261;
+      --sage-light: #E6F4ED;
+      --coral: #D4524E;
+      --coral-light: #FDECEC;
+      --ink: #27323F;
+      --muted: #5F6C7B;
+      --border: #E5DED1;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 10px 28px rgba(30, 58, 95, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#DFD7C8 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    /* Bilingual Toggle */
+    .zh {
+      display: none;
+      color: var(--muted);
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+    body.show-zh .zh { display: block; }
+    body.show-zh span.zh { display: inline; }
+
+    /* Sticky Top Control Bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Controls (Lang & Speed) */
+    .seg-control {
+      display: inline-flex;
+      background: #EFEAE0;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
+    }
+
+    /* Badge Progress */
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .badge-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ECE7DC;
+      color: #9C9588;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .badge-dot.earned {
+      background: linear-gradient(135deg, #F6C85F, #D99B26);
+      color: #fff;
+      transform: scale(1.1);
+      box-shadow: 0 3px 8px rgba(217, 155, 38, 0.45);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.95rem;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--navy-dark);
+    }
+    .btn-primary:hover { background: #264A78; }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--navy-dark); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+    .btn-gold:hover { background: #E3A730; }
+    .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .btn-outline:hover { border-color: var(--navy); }
+    .btn-outline:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+
+    .btn-speak {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 2px solid #D0E0F2;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.84rem;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 0 #C4D7EC;
+      transition: transform 0.1s;
+    }
+    .btn-speak:hover { background: #DCEAF9; }
+    .btn-speak:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Main Layout */
+    main {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Editorial Magazine Hero */
+    .hero {
+      background: linear-gradient(135deg, #1E3A5F 0%, #2C5488 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 30px 34px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 14px 34px rgba(30, 58, 95, 0.2);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FDE5A6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .hero .zh { color: #D7E5F7; }
+    .essential-strip {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+    }
+
+    /* 4-Module Navigation */
+    .module-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .nav-tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.18s;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+    .nav-tab:hover { border-color: var(--navy); transform: translateY(-2px); }
+    .nav-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy-dark);
+      box-shadow: 0 4px 0 var(--navy-dark);
+    }
+    .nav-tab .t-num {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.75;
+      display: block;
+    }
+    .nav-tab .t-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Panels & Cards */
+    .module-panel { display: none; animation: fadeUp 0.35s ease; }
+    .module-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed var(--border);
+    }
+    .pill {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1.5px solid #EED08A;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .pill.done {
+      background: var(--sage-light);
+      color: var(--sage);
+      border-color: #B2DEC8;
+    }
+
+    /* Subtabs */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .subtab {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold-dark);
+    }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    /* 3D Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 228px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid var(--border);
+      box-shadow: 0 5px 0 var(--border);
+    }
+    .flip-front { background: #fff; }
+    .flip-back {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy-dark);
+      box-shadow: 0 5px 0 var(--navy-dark);
+      transform: rotateY(180deg);
+    }
+    .flip-back .zh { color: #D1E2F6; }
+    .vocab-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .vocab-idx {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Language Detective Box */
+    .detective-box {
+      margin-top: 22px;
+      background: var(--gold-light);
+      border: 2px solid #ECCB7B;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .word-chip {
+      display: inline-block;
+      background: var(--navy);
+      color: #FDE5A6;
+      font-family: 'Fredoka', sans-serif;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    /* Cruiser Cutaway & Hotspots */
+    .cruiser-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .svg-stage {
+      background: #F4F8FC;
+      border: 2px solid #D3E1F2;
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .hotspot {
+      cursor: pointer;
+      transition: transform 0.2s;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hotspot:hover { transform: scale(1.18); }
+    .pulse {
+      animation: pulseRing 2s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      75% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .inspector-box {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Superpower Bars & Scent Puzzle */
+    .stat-row { margin-bottom: 14px; }
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 5px;
+    }
+    .bar-bg {
+      background: #ECE7DC;
+      height: 15px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .scent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .scent-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.2s;
+    }
+    .scent-card.revealed {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      box-shadow: 0 4px 0 #266146;
+    }
+
+    /* Hand Signals */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .signal-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+    }
+    .signal-card.solved {
+      background: var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    /* Traffic Light Safety */
+    .safety-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      text-align: center;
+    }
+    .btn-do {
+      background: var(--sage);
+      color: #fff;
+      box-shadow: 0 4px 0 #255D43;
+      min-width: 155px;
+    }
+    .btn-do:active { transform: translateY(3px); box-shadow: 0 1px 0 #255D43; }
+    .btn-dont {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 0 #A03633;
+      min-width: 155px;
+    }
+    .btn-dont:active { transform: translateY(3px); box-shadow: 0 1px 0 #A03633; }
+    .fb-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      display: none;
+    }
+    .fb-banner.ok {
+      display: block;
+      background: var(--sage-light);
+      color: #1F573E;
+      border: 2px solid #A4D9BF;
+    }
+    .fb-banner.err {
+      display: block;
+      background: var(--coral-light);
+      color: #962A27;
+      border: 2px solid #F2B5B3;
+    }
+
+    /* Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .time-node {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      position: relative;
+      transition: all 0.15s;
+    }
+    .time-node:hover { border-color: var(--navy); }
+    .time-node.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 3px 0 var(--gold-dark);
+    }
+    .time-node.visited::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .timeline-detail {
+      background: var(--navy-soft);
+      border: 2px solid #CEDDF0;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .quiz-opt {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .quiz-opt.correct {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: #1F573E;
+    }
+    .quiz-opt.wrong {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      color: #962A27;
+    }
+    .clue-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: none;
+    }
+
+    /* Essential Question Summary */
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .eq-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      font-weight: 700;
+      z-index: 999;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 39, 66, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .cert-card {
+      background: #FFFDF8;
+      border: 6px double var(--gold);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1100;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .module-nav { grid-template-columns: repeat(2, 1fr); }
+      .cruiser-grid { grid-template-columns: 1fr; }
+      .timeline-detail { grid-template-columns: 1fr; text-align: center; }
+    }
+  </style>
+</head>
+<body class="show-zh">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Control Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 L41 10 V23 C41 34 33.5 41.8 24 45 C14.5 41.8 7 34 7 23 V10 L24 3Z" fill="#1E3A5F" stroke="#D99B26" stroke-width="3"/>
+          <polygon points="24,11 27.3,18.2 35,19.1 29.2,24.4 30.8,32 24,28.2 17.2,32 18.8,24.4 13,19.1 20.7,18.2" fill="#F6C85F"/>
+          <text x="24" y="25" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka,sans-serif" font-size="7.5" font-weight="700">K9</text>
+        </svg>
+        <div>
+          <div class="brand-title">K9 Field Journal</div>
+          <div class="brand-sub">G3 Lesson 14 · Aero & Officer Mike</div>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <!-- Language Mode Toggle -->
+        <div class="seg-control" role="group" aria-label="語言切換">
+          <button class="seg-btn" id="btn-en-only" onclick="setLangMode(false)">Only English</button>
+          <button class="seg-btn active" id="btn-zh-help" onclick="setLangMode(true)">中文輔助翻譯</button>
+        </div>
+
+        <!-- Speech Rate Selector -->
+        <div class="seg-control" role="group" aria-label="朗讀語速">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--navy);padding:5px 4px 5px 8px;">🔊</span>
+          <button class="seg-btn" id="spd-075" onclick="setSpeed(0.75)">0.75x</button>
+          <button class="seg-btn active" id="spd-100" onclick="setSpeed(1.0)">1.0x</button>
+          <button class="seg-btn" id="spd-120" onclick="setSpeed(1.2)">1.2x</button>
+        </div>
+
+        <!-- 4 Badges -->
+        <div class="badge-bar" title="收集 4 枚 K9 徽章">
+          <div class="badge-dot" id="b-1">1</div>
+          <div class="badge-dot" id="b-2">2</div>
+          <div class="badge-dot" id="b-3">3</div>
+          <div class="badge-dot" id="b-4">4</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="hero-tag">Informational Text · Lesson 14</span>
+        <h1>Aero and Officer Mike: Police Partners</h1>
+        <p class="zh" style="margin:0;">《警犬亞羅與麥克警官》互動式繪本學習手札</p>
+        <div class="essential-strip">
+          <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#FDE5A6;font-weight:800;">Essential Question</div>
+          <div style="font-size:1.06rem;font-weight:700;margin-top:2px;">
+            What are some benefits of dogs interacting with people?
+            <button class="btn-speak" style="margin-left:8px;" onclick="speakText('What are some benefits of dogs interacting with people?')">🔊 Listen</button>
+          </div>
+          <div class="zh">狗狗與人類互動有哪些好處呢？完成 4 大任務，一起收集 K9 小搭檔徽章！</div>
+        </div>
+      </div>
+
+      <!-- Handcrafted SVG of Aero -->
+      <div style="display:flex;justify-content:center;">
+        <svg width="220" height="184" viewBox="0 0 240 200" aria-label="Aero the German Shepherd">
+          <circle cx="120" cy="105" r="82" fill="rgba(255,255,255,0.12)"/>
+          <path d="M68 182 C70 135 90 120 120 120 C150 120 170 135 172 182 Z" fill="#C98A4B"/>
+          <path d="M84 182 C88 145 102 130 120 130 C138 130 152 145 156 182 Z" fill="#2A2F38"/>
+          <path d="M88 124 Q120 142 152 124 L156 138 Q120 156 84 138 Z" fill="#181C22"/>
+          <path d="M120 136 L130 140 V149 C130 155 125.5 159 120 161 C114.5 159 110 155 110 149 V140 Z" fill="#F6C85F" stroke="#B37B12" stroke-width="2"/>
+          <text x="120" y="152" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka,sans-serif" font-size="7" font-weight="700">K9</text>
+          <path d="M86 74 L74 26 L108 58 Z" fill="#2A2F38"/>
+          <path d="M88 68 L81 37 L102 58 Z" fill="#D99E66"/>
+          <path d="M154 74 L166 26 L132 58 Z" fill="#2A2F38"/>
+          <path d="M152 68 L159 37 L138 58 Z" fill="#D99E66"/>
+          <ellipse cx="120" cy="88" rx="42" ry="38" fill="#D99E66"/>
+          <path d="M82 78 C85 52 104 48 120 48 C136 48 155 52 158 78 C146 66 132 72 120 72 C108 72 94 66 82 78 Z" fill="#2A2F38"/>
+          <ellipse cx="120" cy="102" rx="22" ry="17" fill="#323842"/>
+          <ellipse cx="120" cy="95" rx="9" ry="6.5" fill="#121519"/>
+          <circle cx="103" cy="82" r="5" fill="#1E232A"/>
+          <circle cx="101.5" cy="80.5" r="1.8" fill="#FFF"/>
+          <circle cx="137" cy="82" r="5" fill="#1E232A"/>
+          <circle cx="135.5" cy="80.5" r="1.8" fill="#FFF"/>
+          <path d="M111 106 Q120 113 129 106" fill="none" stroke="#F5EFE6" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M116 110 Q120 120 124 110 Z" fill="#E87A82"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4 Module Tabs -->
+    <nav class="module-nav" aria-label="學習模組">
+      <button class="nav-tab active" id="tab-1" onclick="switchModule(1)">
+        <span class="t-num">Module 1</span>
+        <span class="t-name">🃏 Vocabulary Studio</span>
+      </button>
+      <button class="nav-tab" id="tab-2" onclick="switchModule(2)">
+        <span class="t-num">Module 2</span>
+        <span class="t-name">🚓 Interactive Story Lab</span>
+      </button>
+      <button class="nav-tab" id="tab-3" onclick="switchModule(3)">
+        <span class="t-num">Module 3</span>
+        <span class="t-name">🕒 12-Hour Timeline</span>
+      </button>
+      <button class="nav-tab" id="tab-4" onclick="switchModule(4)">
+        <span class="t-num">Module 4</span>
+        <span class="t-name">🏆 Comprehension</span>
+      </button>
+    </nav>
+
+    <!-- ================= MODULE 1: VOCABULARY STUDIO ================= -->
+    <section class="module-panel active" id="panel-1">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Module 1: Vocabulary Studio</h2>
+            <div class="zh">Lesson 14 核心單字工坊（完成情境挖空練習即可解鎖徽章 1）</div>
+          </div>
+          <span class="pill" id="st-m1">挖空進度 0 / 8</span>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab active" id="vtab-cards" onclick="switchVocabTab('cards')">🃏 8 Context Cards</button>
+          <button class="subtab" id="vtab-fill" onclick="switchVocabTab('fill')">✏️ Context Fill-in-the-Blank</button>
+        </div>
+
+        <!-- 8 Flip Cards -->
+        <div class="subpanel active" id="vpanel-cards">
+          <p style="margin-top:0;">Tap any card to flip and read the textbook context sentence.
+            <span class="zh">點擊單字卡翻面看課本情境句，按 🔊 可依上方所選語速朗讀。</span>
+          </p>
+          <div class="flip-grid" id="vocabGrid"></div>
+
+          <!-- Language Detective -->
+          <div class="detective-box">
+            <div>
+              <h3 style="margin:0 0 4px;">🔎 Language Detective Challenge</h3>
+              <p style="margin:0;">Make a new sentence about Aero using BOTH words:
+                <span class="word-chip" id="det-w1">loyal</span> +
+                <span class="word-chip" id="det-w2">patrols</span>
+              </p>
+              <p class="zh" style="margin:4px 0 0;">語言小偵探：試著口頭造一個關於亞羅的新句子，同時用上這兩個單字！</p>
+            </div>
+            <button class="btn btn-gold" onclick="spinDetective()">🎲 換一組單字</button>
+          </div>
+        </div>
+
+        <!-- Fill-in-the-blank -->
+        <div class="subpanel" id="vpanel-fill">
+          <div id="fillContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 2: INTERACTIVE STORY LAB ================= -->
+    <section class="module-panel" id="panel-2">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Module 2: Interactive Story Lab</h2>
+            <div class="zh">依課文性質拆解的 4 大互動實驗室（探索裝備、超能力、手勢與安全摸狗）</div>
+          </div>
+          <span class="pill" id="st-m2">實驗室進度 0 / 4</span>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab active" id="ltab-car" onclick="switchLabTab('car')">🚓 Police Cruiser X-Ray</button>
+          <button class="subtab" id="ltab-power" onclick="switchLabTab('power')">⚡ Superpowers & Scent</button>
+          <button class="subtab" id="ltab-sig" onclick="switchLabTab('sig')">✋ Signals & Training</button>
+          <button class="subtab" id="ltab-safe" onclick="switchLabTab('safe')">🚦 Petting Aero</button>
+        </div>
+
+        <!-- Lab A: Cruiser -->
+        <div class="subpanel active" id="lpanel-car">
+          <div class="cruiser-grid">
+            <div class="svg-stage">
+              <svg viewBox="0 0 540 270" width="100%" aria-label="K9 Police Cruiser">
+                <rect x="0" y="235" width="540" height="35" rx="10" fill="#DDE4EE"/>
+                <line x1="30" y1="252" x2="510" y2="252" stroke="#FFF" stroke-width="4" stroke-dasharray="24 18"/>
+                <path d="M55 190 L70 120 L145 75 L345 75 L410 120 L485 132 C498 135 505 148 505 162 V198 H42 V190 Z" fill="#1E3A5F"/>
+                <rect x="145" y="128" width="235" height="62" rx="6" fill="#FFF"/>
+                <text x="262" y="166" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#1E3A5F">K-9 POLICE</text>
+                <rect x="220" y="60" width="38" height="15" rx="4" fill="#D4524E"/>
+                <rect x="258" y="60" width="38" height="15" rx="4" fill="#3B82F6"/>
+                <path d="M88 122 L148 86 H252 V128 H88 Z" fill="#EBF3FC" stroke="#1E3A5F" stroke-width="3"/>
+                <g stroke="#7A93B0" stroke-width="1.5" opacity="0.75">
+                  <line x1="115" y1="88" x2="115" y2="128"/><line x1="145" y1="86" x2="145" y2="128"/>
+                  <line x1="175" y1="86" x2="175" y2="128"/><line x1="205" y1="86" x2="205" y2="128"/>
+                  <line x1="235" y1="86" x2="235" y2="128"/><line x1="92" y1="106" x2="252" y2="106"/>
+                </g>
+                <path d="M264 86 H340 L394 122 H264 Z" fill="#CFE4FA" stroke="#1E3A5F" stroke-width="3"/>
+                <rect x="92" y="122" width="158" height="10" rx="3" fill="#B58D5B"/>
+                <path d="M110 120 H134 L130 128 H114 Z" fill="#3B82F6"/>
+                <circle cx="236" cy="98" r="10" fill="#475569"/><circle cx="236" cy="98" r="3" fill="#F6C85F"/>
+                <circle cx="135" cy="202" r="32" fill="#232931"/><circle cx="135" cy="202" r="16" fill="#CBD5E1"/>
+                <circle cx="405" cy="202" r="32" fill="#232931"/><circle cx="405" cy="202" r="16" fill="#CBD5E1"/>
+
+                <g class="hotspot" onclick="inspectCruiser(0)"><circle class="pulse" cx="172" cy="126" r="13" fill="#D99B26"/><circle cx="172" cy="126" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="172" y="131" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">1</text></g>
+                <g class="hotspot" onclick="inspectCruiser(1)"><circle class="pulse" cx="122" cy="120" r="13" fill="#D99B26"/><circle cx="122" cy="120" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="122" y="125" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">2</text></g>
+                <g class="hotspot" onclick="inspectCruiser(2)"><circle class="pulse" cx="236" cy="98" r="13" fill="#D99B26"/><circle cx="236" cy="98" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="236" y="103" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">3</text></g>
+                <g class="hotspot" onclick="inspectCruiser(3)"><circle class="pulse" cx="165" cy="96" r="13" fill="#D99B26"/><circle cx="165" cy="96" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="165" y="101" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">4</text></g>
+                <g class="hotspot" onclick="inspectCruiser(4)"><circle class="pulse" cx="322" cy="108" r="13" fill="#D99B26"/><circle cx="322" cy="108" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="322" y="113" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">5</text></g>
+                <g class="hotspot" onclick="inspectCruiser(5)"><circle class="pulse" cx="195" cy="164" r="13" fill="#D99B26"/><circle cx="195" cy="164" r="13" fill="#D99B26" stroke="#FFF" stroke-width="2.5"/><text x="195" y="169" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="700">6</text></g>
+              </svg>
+            </div>
+            <div class="inspector-box" id="cruiserInfo">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--navy);">👈 Click dots 1–6 on the cruiser!</div>
+              <p style="margin:6px 0 0;">Explore how Officer Mike's police car is customized for Aero.</p>
+              <p class="zh" style="margin:6px 0 0;">點擊警車上的 1～6 號金色圓點，解鎖 K9 專屬改裝機關。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab B: Superpowers & Scent -->
+        <div class="subpanel" id="lpanel-power">
+          <div class="stat-row">
+            <div class="stat-head"><span>🏃 Aero's Top Speed <span class="zh">亞羅奔跑時速</span></span><span style="color:var(--gold-dark);">~40 mph</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#D99B26,#F2BD4B);"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>🧑 Fastest Human <span class="zh">最快人類時速</span></span><span style="color:var(--muted);">~24 mph</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:55%;background:#8DA4BF;"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>🧱 High Jump <span class="zh">跳躍高度</span></span><span style="color:var(--sage);">8-foot wall</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:80%;background:var(--sage);"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>👃 Sense of Smell <span class="zh">嗅覺靈敏度</span></span><span style="color:var(--navy);">Hundreds of times stronger!</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+          </div>
+
+          <hr style="border:none;border-top:2px dashed var(--border);margin:20px 0;">
+          <h3>🧩 Unique Scent Puzzle: Why Do Even Twins Smell Different?</h3>
+          <div class="zh">點擊翻開 4 張拼圖，找出構成每個人獨特氣味的四個原因：</div>
+          <div class="scent-grid" id="scentGrid"></div>
+        </div>
+
+        <!-- Lab C: Signals & Training -->
+        <div class="subpanel" id="lpanel-sig">
+          <h3>Match Officer Mike's Hand Signals</h3>
+          <div class="zh" style="margin-bottom:14px;">觀察麥克警官的手勢，點選正確的英文指令：</div>
+          <div class="signal-grid" id="signalGrid"></div>
+
+          <hr style="border:none;border-top:2px dashed var(--border);margin:22px 0;">
+          <h3>Commands & Obstacle Course Flip Cards</h3>
+          <div class="zh" style="margin-bottom:14px;">點擊翻面認識口令、捷克語訓練與障礙賽挑戰：</div>
+          <div class="flip-grid" id="trainFlipGrid"></div>
+        </div>
+
+        <!-- Lab D: Petting Aero -->
+        <div class="subpanel" id="lpanel-safe">
+          <div class="safety-box" id="safetyBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 3: 12-HOUR TIMELINE ================= -->
+    <section class="module-panel" id="panel-3">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Module 3: 12-Hour Patrol Timeline</h2>
+            <div class="zh">12 小時值勤故事軸（點完 6 個站點即可解鎖徽章 3）</div>
+          </div>
+          <span class="pill" id="st-m3">已探索 1 / 6 站</span>
+        </div>
+        <div class="timeline-track" id="timelineTrack"></div>
+        <div class="timeline-detail" id="timelineDetail"></div>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 4: READING COMPREHENSION ================= -->
+    <section class="module-panel" id="panel-4">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Module 4: Reading Comprehension</h2>
+            <div class="zh">閱讀理解測驗（選擇題＋是非題，答對 6 題以上解鎖徽章 4）</div>
+          </div>
+          <span class="pill" id="st-m4">作答進度 0 / 8</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <!-- Essential Question Summary -->
+      <div class="card">
+        <h2>⭐ Essential Question Wrap-Up</h2>
+        <p style="font-weight:700;margin-bottom:4px;">What are some benefits of dogs interacting with people?
+          <button class="btn-speak" style="margin-left:6px;" onclick="speakText('What are some benefits of dogs interacting with people?')">🔊</button>
+        </p>
+        <div class="zh">回顧本課核心問題：狗狗與人類互動帶來的四大好處</div>
+        <div class="eq-grid">
+          <div class="eq-card">
+            <div style="font-size:1.5rem;">🔍</div>
+            <div style="font-weight:800;color:var(--navy);">Find Lost People & Things</div>
+            <div class="zh">運用超強嗅覺協助尋找走失孩童與遺失物。</div>
+          </div>
+          <div class="eq-card">
+            <div style="font-size:1.5rem;">🛡️</div>
+            <div style="font-weight:800;color:var(--navy);">Protect Police Partners</div>
+            <div class="zh">保護搭檔與警車安全，協助追捕嫌犯。</div>
+          </div>
+          <div class="eq-card">
+            <div style="font-size:1.5rem;">🏥</div>
+            <div style="font-weight:800;color:var(--navy);">Comfort Sick Children</div>
+            <div class="zh">到醫院安靜溫柔地陪伴生病孩童，帶來安慰。</div>
+          </div>
+          <div class="eq-card">
+            <div style="font-size:1.5rem;">🤝</div>
+            <div style="font-weight:800;color:var(--navy);">Loyal Best Friends</div>
+            <div class="zh">下班後是忠誠溫柔的夥伴，與人類建立深厚信任。</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+          <button class="btn btn-gold" id="claimBtn" style="display:none;font-size:1.05rem;padding:12px 26px;" onclick="openCert()">
+            🏅 領取 K9 Junior Partner 結業徽章
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="cert-card">
+      <svg width="86" height="86" viewBox="0 0 80 80" style="margin-bottom:8px;">
+        <path d="M40 5 L68 17 V38 C68 56 56 69 40 75 C24 69 12 56 12 38 V17 L40 5Z" fill="#1E3A5F" stroke="#D99B26" stroke-width="4.5"/>
+        <polygon points="40,18 45.8,30.5 59.5,32.2 49.4,41.6 52,55 40,48.4 28,55 30.6,41.6 20.5,32.2 34.2,30.5" fill="#F6C85F"/>
+        <text x="40" y="43" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka,sans-serif" font-size="13" font-weight="700">K9</text>
+      </svg>
+      <h2 style="font-size:1.7rem;margin-bottom:4px;">K9 Junior Partner!</h2>
+      <p style="font-weight:700;color:var(--gold-dark);margin:0 0 12px;">Lesson 14 · Aero and Officer Mike</p>
+      <p style="margin:0 0 8px;">Awesome job! You mastered the vocabulary, explored Aero's K9 gear and skills, and completed the reading comprehension challenge.</p>
+      <p class="zh" style="margin:0 0 18px;">恭喜完成警犬亞羅與麥克警官的互動手札，成為優秀的 K9 小搭檔！</p>
+      <button class="btn btn-primary" onclick="closeCert()">繼續複習網頁</button>
+    </div>
+  </div>
+
+  <script>
+    /* ========= Speech & Sound Engine ========= */
+    let speechRate = 1.0;
+
+    function setSpeed(rate) {
+      speechRate = rate;
+      document.querySelectorAll('[id^="spd-"]').forEach(b => b.classList.remove('active'));
+      const key = rate === 0.75 ? 'spd-075' : rate === 1.0 ? 'spd-100' : 'spd-120';
+      document.getElementById(key).classList.add('active');
+      playTone('click');
+      showToast('🔊 朗讀語速已切換為 ' + rate + 'x');
+    }
+
+    function setLangMode(showZh) {
+      document.body.classList.toggle('show-zh', showZh);
+      document.getElementById('btn-en-only').classList.toggle('active', !showZh);
+      document.getElementById('btn-zh-help').classList.toggle('active', showZh);
+      playTone('click');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) u.voice = enVoice;
+      window.speechSynthesis.speak(u);
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(170, now + 0.1);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'badge') {
+          osc.type = 'triangle';
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(430, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    /* ========= Badges & Navigation ========= */
+    const earnedBadges = { 1: false, 2: false, 3: false, 4: false };
+    function unlockBadge(num, title) {
+      if (earnedBadges[num]) return;
+      earnedBadges[num] = true;
+      document.getElementById('b-' + num).classList.add('earned');
+      playTone('badge');
+      showToast('🏅 解鎖徽章 ' + num + '：' + title);
+      if (Object.values(earnedBadges).every(Boolean)) {
+        setTimeout(() => openCert(), 800);
+      }
+    }
+
+    function switchModule(num) {
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + num).classList.add('active');
+      document.getElementById('tab-' + num).classList.add('active');
+      playTone('click');
+      window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+
+    /* ========= MODULE 1: VOCABULARY STUDIO ========= */
+    const vocabList = [
+      { num: 1, word: 'lying', zh: '躺著、趴著', sentence: 'This dog is lying down. It is stretched out on the floor.', blank: 'This dog is ________ down. It is stretched out on the floor.' },
+      { num: 2, word: 'loyal', zh: '忠誠的', sentence: 'Dogs are usually loyal pets. They stick by their human friends.', blank: 'Dogs are usually ________ pets. They stick by their human friends.' },
+      { num: 3, word: 'partners', zh: '搭檔、夥伴', sentence: 'Many police officers have partners they work with daily.', blank: 'Many police officers have ________ they work with daily.' },
+      { num: 4, word: 'shift', zh: '輪班時間、班次', sentence: 'A shift is a period of working time. A shift may be during the day or at night.', blank: 'A ________ is a period of working time during the day or at night.' },
+      { num: 5, word: 'quiver', zh: '顫抖、抽動', sentence: 'A dog has a strong sense of smell. Its nose may quiver, or twitch, when it sniffs.', blank: 'A dog\'s nose may ________, or twitch, when it sniffs.' },
+      { num: 6, word: 'patrols', zh: '巡邏', sentence: 'When police officers patrol, they watch over an area to make sure it is safe.', blank: 'Officer Mike and Aero go on ________ to watch over an area and keep it safe.' },
+      { num: 7, word: 'ability', zh: '能力、特殊技能', sentence: 'An ability is a special skill. Dogs have the ability to run fast.', blank: 'An ________ is a special skill. Dogs have the skill to run fast.' },
+      { num: 8, word: 'snap', zh: '猛咬、咬一口', sentence: 'Never pet a strange dog without asking permission. It might snap at you.', blank: 'Never pet a strange dog without asking permission. It might ________ at you.' }
+    ];
+
+    function renderVocab() {
+      document.getElementById('vocabGrid').innerHTML = vocabList.map((v, idx) => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped'); playTone('click');">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="vocab-idx">${v.num}</div>
+              <div class="vocab-word">${v.word}</div>
+              <div class="zh" style="margin:6px 0 12px;font-weight:700;">${v.zh}</div>
+              <button class="btn-speak" onclick="event.stopPropagation(); speakText(vocabList[${idx}].word)">🔊 Word</button>
+              <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);">↻ Tap to see sentence</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div style="font-weight:800;color:#F6C85F;margin-bottom:6px;">${v.word} <span class="zh" style="color:#FDE5A6;">(${v.zh})</span></div>
+              <p style="margin:0 0 12px;font-size:0.9rem;">${v.sentence}</p>
+              <button class="btn-speak" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="event.stopPropagation(); speakText(vocabList[${idx}].sentence)">🔊 Sentence</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function spinDetective() {
+      playTone('click');
+      const copy = [...vocabList].sort(() => 0.5 - Math.random());
+      document.getElementById('det-w1').textContent = copy[0].word;
+      document.getElementById('det-w2').textContent = copy[1].word;
+    }
+
+    let fillSolved = 0;
+    function renderFill() {
+      const words = vocabList.map(v => v.word);
+      document.getElementById('fillContainer').innerHTML = vocabList.map((v, idx) => {
+        const opts = [v.word, ...words.filter(w => w !== v.word).sort(() => 0.5 - Math.random()).slice(0, 3)].sort(() => 0.5 - Math.random());
+        return `
+          <div class="quiz-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="font-weight:800;color:var(--navy);">Q${idx + 1}. ${v.blank}</div>
+              <button class="btn-speak" onclick="speakText(vocabList[${idx}].sentence)">🔊 Hint</button>
+            </div>
+            <div class="quiz-options">
+              ${opts.map(o => `<button class="quiz-opt" onclick="checkFill(this, '${o}', '${v.word}')">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkFill(btn, chosen, ans) {
+      if (chosen === ans) {
+        btn.classList.add('correct');
+        playTone('correct');
+        speakText(ans);
+        btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+        fillSolved++;
+        const st = document.getElementById('st-m1');
+        st.textContent = `挖空進度 ${fillSolved} / 8`;
+        if (fillSolved === 8) {
+          st.classList.add('done');
+          st.textContent = '✓ 單字工坊全數過關！';
+          unlockBadge(1, 'Vocabulary Studio');
+        }
+      } else {
+        btn.classList.add('wrong');
+        playTone('wrong');
+      }
+    }
+
+    function switchVocabTab(name) {
+      document.querySelectorAll('[id^="vtab-"]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[id^="vpanel-"]').forEach(p => p.classList.remove('active'));
+      document.getElementById('vtab-' + name).classList.add('active');
+      document.getElementById('vpanel-' + name).classList.add('active');
+      playTone('click');
+    }
+
+    /* ========= MODULE 2: INTERACTIVE STORY LAB ========= */
+    const labDone = { car: false, power: false, sig: false, safe: false };
+    function updateLabStatus() {
+      const count = Object.values(labDone).filter(Boolean).length;
+      const st = document.getElementById('st-m2');
+      st.textContent = `實驗室進度 ${count} / 4`;
+      if (count === 4) {
+        st.classList.add('done');
+        st.textContent = '✓ 四大互動實驗室全解鎖！';
+        unlockBadge(2, 'Interactive Story Lab');
+      }
+    }
+
+    function switchLabTab(name) {
+      document.querySelectorAll('[id^="ltab-"]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[id^="lpanel-"]').forEach(p => p.classList.remove('active'));
+      document.getElementById('ltab-' + name).classList.add('active');
+      document.getElementById('lpanel-' + name).classList.add('active');
+      playTone('click');
+    }
+
+    const cruiserParts = [
+      { title: '1. Flat Carpeted Floor', en: 'There is no back seat. The floor is flat and covered with carpet for Aero to lie on.', zh: '警車拆除後座，改為鋪上地毯的平坦地板，讓亞羅可以舒服趴著。' },
+      { title: '2. Built-in Water Bowl', en: 'There is a water bowl built into the floor so Aero always has water during patrols.', zh: '地板內建水碗，巡邏時不會打翻，讓亞羅隨時補充水分。' },
+      { title: '3. Summer Cooling Fan', en: 'A small fan keeps Aero cool in the summer.', zh: '車內裝有小風扇，讓亞羅在夏天值勤時保持涼爽。' },
+      { title: '4. Protective Window Screens', en: 'Screens cover the windows so no one can reach in and pet him. When Aero is on duty, he is not allowed to play.', zh: '窗戶裝有護網防止路人伸手摸牠，執勤中的警犬不能玩耍。' },
+      { title: '5. Front Seat Guard & Jump Window', en: 'Aero protects the police car and will not let anyone else sit in the front until Mike says it is okay. Mike can open the front window for Aero to jump through.', zh: '亞羅負責守護警車，未經麥克允許不讓他人坐前座；需要時麥克會開前窗讓牠跳出。' },
+      { title: '6. Remote-Control Back Door', en: 'Officer Mike uses a remote control to open the back door whenever he needs Aero\'s help.', zh: '麥克警官可使用遙控器一鍵開啟後車門，讓亞羅立刻出動支援。' }
+    ];
+    const carSeen = new Set();
+    function inspectCruiser(idx) {
+      playTone('click');
+      carSeen.add(idx);
+      const p = cruiserParts[idx];
+      document.getElementById('cruiserInfo').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3 style="margin:0;">${p.title}</h3>
+          <button class="btn-speak" onclick="speakText(cruiserParts[${idx}].en)">🔊</button>
+        </div>
+        <p style="margin:10px 0 6px;font-weight:600;">${p.en}</p>
+        <p class="zh" style="margin:0;">${p.zh}</p>
+        <div style="margin-top:10px;font-size:0.82rem;color:var(--gold-dark);font-weight:700;">已檢查 ${carSeen.size} / 6 個機關</div>
+      `;
+      if (carSeen.size === 6 && !labDone.car) {
+        labDone.car = true;
+        showToast('✓ 警車透視鏡探索完成！');
+        updateLabStatus();
+      }
+    }
+
+    const scentData = [
+      { icon: '🍎', en: 'The food he or she eats', zh: '每個人吃的食物' },
+      { icon: '🧼', en: 'The soap and shampoo used', zh: '使用的肥皂與洗髮精' },
+      { icon: '👕', en: 'The clothes he or she wears', zh: '身上穿的衣物' },
+      { icon: '🏡', en: 'The place he or she lives', zh: '居住的環境' }
+    ];
+    const scentSeen = new Set();
+    function renderScent() {
+      document.getElementById('scentGrid').innerHTML = scentData.map((s, idx) => `
+        <div class="scent-card" id="sc-${idx}" onclick="revealScent(${idx})">
+          <div style="font-size:2rem;margin-bottom:6px;">${s.icon}</div>
+          <div id="sc-t-${idx}" style="font-weight:700;color:var(--navy);">Clue #${idx + 1} (Tap!)</div>
+        </div>
+      `).join('');
+    }
+    function revealScent(idx) {
+      const card = document.getElementById('sc-' + idx);
+      if (!card.classList.contains('revealed')) {
+        card.classList.add('revealed');
+        playTone('correct');
+        scentSeen.add(idx);
+        document.getElementById('sc-t-' + idx).innerHTML = `<div>${scentData[idx].en}</div><div class="zh" style="margin-top:4px;">${scentData[idx].zh}</div>`;
+        if (scentSeen.size === 4 && !labDone.power) {
+          labDone.power = true;
+          showToast('✓ 氣味拼圖與超能力完成！');
+          updateLabStatus();
+        }
+      }
+      speakText(scentData[idx].en);
+    }
+
+    const signals = [
+      {
+        id: 0, desc: 'Hand is outstretched', zh: '手掌向外伸平', ans: 'Stay',
+        svg: `<svg width="86" height="86" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#EBF2FA"/><path d="M35 66 V36 C35 32 41 32 41 36 V44 M41 44 V26 C41 22 47 22 47 26 V44 M47 44 V28 C47 24 53 24 53 28 V45 M53 45 V34 C53 30 59 30 59 34 V56 C59 64 52 68 45 68 C39 68 35 66 35 66 Z" fill="#F2BD8A" stroke="#1E3A5F" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 44 H32" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 1, desc: 'Arm is raised up', zh: '手臂向上舉起', ans: 'Sit',
+        svg: `<svg width="86" height="86" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#EBF2FA"/><path d="M45 70 V26" stroke="#1E3A5F" stroke-width="10" stroke-linecap="round"/><circle cx="45" cy="22" r="9" fill="#F2BD8A" stroke="#1E3A5F" stroke-width="2.5"/><path d="M31 32 L45 14 L59 32" fill="none" stroke="#D99B26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 2, desc: 'Hand is flat', zh: '手掌放平', ans: 'Down',
+        svg: `<svg width="86" height="86" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#EBF2FA"/><rect x="20" y="34" width="50" height="14" rx="7" fill="#F2BD8A" stroke="#1E3A5F" stroke-width="2.5"/><path d="M45 54 V70 M37 62 L45 70 L53 62" fill="none" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      }
+    ];
+    const sigSolved = new Set();
+    function renderSignals() {
+      document.getElementById('signalGrid').innerHTML = signals.map(s => `
+        <div class="signal-card" id="sig-${s.id}">
+          ${s.svg}
+          <div style="font-weight:800;color:var(--navy);margin-top:6px;">${s.desc}</div>
+          <div class="zh">${s.zh}</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+            ${['Stay', 'Sit', 'Down'].map(o => `<button class="btn btn-outline" style="padding:6px 13px;" onclick="checkSig(${s.id}, '${o}')">${o}</button>`).join('')}
+          </div>
+          <div id="sig-m-${s.id}" style="margin-top:10px;font-weight:700;font-size:0.9rem;"></div>
+        </div>
+      `).join('');
+    }
+    function checkSig(id, choice) {
+      const s = signals[id];
+      const msg = document.getElementById('sig-m-' + id);
+      if (choice === s.ans) {
+        playTone('correct');
+        speakText(choice + '! Good dog!');
+        document.getElementById('sig-' + id).classList.add('solved');
+        msg.style.color = 'var(--sage)';
+        msg.textContent = '✓ Correct! "' + choice + '!"';
+        sigSolved.add(id);
+        if (sigSolved.size === 3 && !labDone.sig) {
+          labDone.sig = true;
+          showToast('✓ 訓犬手勢全數配對成功！');
+          updateLabStatus();
+        }
+      } else {
+        playTone('wrong');
+        msg.style.color = 'var(--coral)';
+        msg.textContent = '✗ Try again!';
+      }
+    }
+
+    const trainCards = [
+      { front: 'Short Commands', zhFront: '常用短口令', en: 'Aero understands "Find him", "Stop him", and "No barking". He is loyal and loves hearing "Good dog!"', zh: '亞羅聽得懂「找到他、攔住他、別叫」，最愛聽到「Good dog!」' },
+      { front: 'Czech Language 🇨🇿', zhFront: '捷克語指令', en: 'Aero also understands commands in Czech, the language spoken where he was born and began his police dog training.', zh: '亞羅聽得懂捷克語口令，因為那裡是牠出生並開始受訓的地方。' },
+      { front: 'Obstacle Course 🪜', zhFront: '障礙特訓與勇氣', en: 'Walking up steep open stairs and over street gratings made his legs quiver and whine. He practiced bravely because he trusted Mike—though he still dislikes them!', zh: '走陡峭鏤空樓梯與街道鐵格柵曾讓牠發抖嗚咽，但因信任搭檔而勇敢克服。' }
+    ];
+    function renderTrainFlips() {
+      document.getElementById('trainFlipGrid').innerHTML = trainCards.map((c, idx) => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped'); playTone('click');">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="vocab-word" style="font-size:1.3rem;">${c.front}</div>
+              <div class="zh" style="margin-top:6px;">${c.zhFront}</div>
+              <div style="margin-top:14px;font-size:0.8rem;color:var(--gold-dark);font-weight:700;">↻ Tap to Flip</div>
+            </div>
+            <div class="flip-face flip-back">
+              <p style="margin:0 0 8px;font-size:0.88rem;">${c.en}</p>
+              <p class="zh" style="margin:0 0 10px;font-size:0.82rem;">${c.zh}</p>
+              <button class="btn-speak" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="event.stopPropagation(); speakText(trainCards[${idx}].en)">🔊 Listen</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const safetyList = [
+      { en: 'Ask permission from the owner before petting a strange dog.', zh: '摸陌生狗之前先徵得飼主同意。', isDo: true, exp: 'Always ask the owner first! 永遠要先徵得主人同意。' },
+      { en: 'Walk up behind Aero quietly.', zh: '從亞羅背後悄悄靠近。', isDo: false, exp: 'Never come up behind Aero! He might get frightened and snap at you. 不可從背後靠近，牠會受驚而猛咬。' },
+      { en: 'Hug a police K9 around the neck.', zh: '環抱警犬的脖子。', isDo: false, exp: 'Never ever hug a K9 around the neck! 絕對不可以環抱警犬脖子。' },
+      { en: 'Walk up slowly from the front so he can see you.', zh: '從正面緩慢走近讓牠看見你。', isDo: true, exp: 'Approaching slowly from the front keeps everyone safe. 從正面慢慢走近最安全。' },
+      { en: 'Let him sniff your hand, pet his head and ears gently, and talk softly.', zh: '讓牠聞聞手、輕撫頭與耳朵並輕聲說話。', isDo: true, exp: 'Gentle touch and a soft voice are the right way! 溫柔撫摸與輕聲說話是正確方式。' }
+    ];
+    let safeIdx = 0;
+    function renderSafety() {
+      const box = document.getElementById('safetyBox');
+      if (safeIdx >= safetyList.length) {
+        if (!labDone.safe) {
+          labDone.safe = true;
+          showToast('✓ 安全摸狗紅綠燈全數過關！');
+          updateLabStatus();
+        }
+        box.innerHTML = `
+          <div style="font-size:2.8rem;">🟢🎉</div>
+          <h3>All Safety Rules Mastered!</h3>
+          <p class="zh">太棒了！你已經熟記與警犬安全互動的所有守則！</p>
+          <button class="btn btn-outline" onclick="safeIdx=0; renderSafety();">再玩一次</button>
+        `;
+        return;
+      }
+      const q = safetyList[safeIdx];
+      box.innerHTML = `
+        <div style="font-size:0.82rem;font-weight:800;color:var(--gold-dark);margin-bottom:8px;">RULE ${safeIdx + 1} OF ${safetyList.length}</div>
+        <h3 style="font-size:1.22rem;margin-bottom:6px;">"${q.en}"</h3>
+        <p class="zh" style="margin:0 0 10px;">${q.zh}</p>
+        <button class="btn-speak" onclick="speakText(safetyList[${safeIdx}].en)">🔊 Listen</button>
+        <div style="display:flex;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
+          <button class="btn btn-do" onclick="ansSafety(true)">🟢 DO (綠燈可以)</button>
+          <button class="btn btn-dont" onclick="ansSafety(false)">🔴 DON'T (紅燈禁止)</button>
+        </div>
+        <div class="fb-banner" id="safeFb"></div>
+      `;
+    }
+    function ansSafety(choice) {
+      const q = safetyList[safeIdx];
+      const fb = document.getElementById('safeFb');
+      if (choice === q.isDo) {
+        playTone('correct');
+        fb.className = 'fb-banner ok';
+        fb.innerHTML = `✓ Correct! ${q.exp}<div style="margin-top:10px;"><button class="btn btn-primary" onclick="safeIdx++; renderSafety();">Next →</button></div>`;
+      } else {
+        playTone('wrong');
+        fb.className = 'fb-banner err';
+        fb.innerHTML = `✗ Oops! ${q.exp}`;
+      }
+    }
+
+    /* ========= MODULE 3: 12-HOUR TIMELINE ========= */
+    const timelineData = [
+      { step: '01 · Research', title: 'Meet the Author', zhTitle: '作者兩年隨行', icon: '✍️', en: 'Author Joan Plummer Russell rode along with Officer Mike and Aero twice a month for two years, taking notes, photos, and recordings filled with Aero\'s barking.', zh: '作者花了兩年、每月兩次隨車觀察並做筆記與錄音，錄音裡充滿了亞羅的叫聲！' },
+      { step: '02 · Morning', title: 'Collar & Uniform', zhTitle: '清晨戴警徽出勤', icon: '🌅', en: 'When Officer Mike puts on his uniform with a silver badge, Aero jumps up for his wide black leather collar with a police badge. He knows it is a work day!', zh: '麥克穿上別有銀色警徽的制服時，亞羅會跳起來戴上附有警徽的寬黑皮項圈準備上班。' },
+      { step: '03 · Break', title: '"Go Be a Dog"', zhTitle: '休息暗號與放風', icon: '🎾', en: 'After a few hours in the police car, Aero pushes his head against Mike\'s head for a break. Mike parks and says, "Go be a dog!" so Aero can explore and chase a tennis ball.', zh: '在車裡待幾小時後，亞羅用頭頂麥克的頭示意休息，麥克停車說「去當隻小狗吧」讓牠追網球。' },
+      { step: '04 · Vet', title: 'Dr. Morris Checkup', zhTitle: '獸醫定期健檢', icon: '🩺', en: 'Aero visits veterinarian Dr. Morris for regular checkups and lies still on the table. Once he got medicine for a small infection on his neck so he could stay healthy.', zh: '亞羅定期找莫里斯獸醫做檢查，曾因脖子有小感染而吃藥治療，保持健康才能勝任工作。' },
+      { step: '05 · Community', title: 'Hospitals & Schools', zhTitle: '拜訪醫院與學校', icon: '🏥', en: 'Aero is extra gentle with sick children, lying very still and quiet so they will not be afraid. At schools, they demonstrate commands and answer kids\' questions.', zh: '探望生病孩童時，亞羅會安靜趴著不讓孩子害怕；到學校時則示範口令並回答提問。' },
+      { step: '06 · End Shift', title: 'Report & Bedtime', zhTitle: '12 小時值勤收工', icon: '🌙', en: 'At the end of a 12-hour shift, Aero lies by Mike\'s chair while Mike writes a report for the police chief. Then they go home, and Aero sleeps near his best friend\'s bed.', zh: '12 小時值勤結束後，亞羅趴在椅旁等麥克寫完報告，最後一起回家安心睡在床邊。' }
+    ];
+    const timeVisited = new Set([0]);
+    function renderTimeline(idx) {
+      timeVisited.add(idx);
+      document.getElementById('timelineTrack').innerHTML = timelineData.map((t, i) => `
+        <div class="time-node ${i === idx ? 'active' : ''} ${timeVisited.has(i) ? 'visited' : ''}" onclick="renderTimeline(${i}); playTone('click');">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--gold-dark);">${t.step}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);">${t.title}</div>
+          <div class="zh" style="font-size:0.78rem;">${t.zhTitle}</div>
+        </div>
+      `).join('');
+
+      const d = timelineData[idx];
+      document.getElementById('timelineDetail').innerHTML = `
+        <div style="width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin:0 auto;">${d.icon}</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="margin:0;">${d.title}</h3>
+            <button class="btn-speak" onclick="speakText(timelineData[${idx}].en)">🔊 Listen</button>
+          </div>
+          <p style="margin:0 0 6px;font-weight:600;">${d.en}</p>
+          <p class="zh" style="margin:0;">${d.zh}</p>
+        </div>
+      `;
+      const st = document.getElementById('st-m3');
+      st.textContent = `已探索 ${timeVisited.size} / 6 站`;
+      if (timeVisited.size === 6) {
+        st.classList.add('done');
+        st.textContent = '✓ 已完成 12 小時值勤軸！';
+        unlockBadge(3, '12-Hour Patrol Timeline');
+      }
+    }
+
+    /* ========= MODULE 4: READING COMPREHENSION ========= */
+    const quizData = [
+      { type: 'MC', q: '1. What genre is "Aero and Officer Mike: Police Partners"?', zh: '本課屬於哪一種文體？', opts: ['Fairy Tale', 'Informational Text', 'Poetry', 'Play'], ans: 1, clue: 'Informational text gives real facts and information about a topic.' },
+      { type: 'MC', q: '2. Why are there screens covering the back windows of Officer Mike\'s police car?', zh: '為什麼警車後窗裝有護網？', opts: ['To hold tennis balls', 'So no one can reach in and pet Aero while on duty', 'To keep the fan cool', 'So Aero cannot see outside'], ans: 1, clue: 'When Aero is on duty, he is not allowed to play.' },
+      { type: 'MC', q: '3. How does Aero let Officer Mike know he needs a break?', zh: '亞羅如何通知麥克警官牠需要休息？', opts: ['He barks five times', 'He pushes his head against Mike\'s head', 'He jumps into the front seat', 'He scratches the door'], ans: 1, clue: 'Aero pushes his head against his partner\'s head to ask for a break.' },
+      { type: 'MC', q: '4. What language besides English can Aero understand?', zh: '除了英文，亞羅還聽得懂哪種語言？', opts: ['French', 'Spanish', 'Czech', 'German'], ans: 2, clue: 'Aero was born and began his training in the Czech Republic, so he knows Czech commands.' },
+      { type: 'MC', q: '5. How fast can Aero run when chasing a criminal?', zh: '亞羅追捕嫌犯時的奔跑時速約為多少？', opts: ['About 15 mph', 'About 24 mph', 'About 40 mph', 'About 60 mph'], ans: 2, clue: 'Aero can run about 40 miles an hour, while the fastest human runs about 24 mph.' },
+      { type: 'TF', q: '6. [True / False] Even twins have different scents because of their food, soap, clothes, and where they live.', zh: '【是非題】即使是雙胞胎，也會因為食物、肥皂、衣物與居住環境而有不同的氣味。', opts: ['True (正確)', 'False (錯誤)'], ans: 0, clue: 'True! Each person has a unique scent, even twins.' },
+      { type: 'TF', q: '7. [True / False] Aero loves walking over open street gratings and steep open stairs now.', zh: '【是非題】亞羅現在非常喜歡走街道鐵格柵和陡峭的鏤空樓梯。', opts: ['True (正確)', 'False (錯誤)'], ans: 1, clue: 'False! He practiced bravely, but he still does NOT like open gratings or steep stairs.' },
+      { type: 'TF', q: '8. [True / False] When visiting a sick child in the hospital, Aero lies down very still and quiet.', zh: '【是非題】在醫院探望生病的孩子時，亞羅會靜靜趴著不動。', opts: ['True (正確)', 'False (錯誤)'], ans: 0, clue: 'True! He stays very still and quiet so the sick child will not be afraid.' }
+    ];
+
+    let qDone = 0, qScore = 0;
+    function renderQuiz() {
+      document.getElementById('quizContainer').innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-item" id="qi-${idx}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <div style="font-weight:800;color:var(--navy);">${item.q}</div>
+              <div class="zh" style="margin-top:2px;">${item.zh}</div>
+            </div>
+            <button class="btn-speak" onclick="speakText(quizData[${idx}].q)">🔊</button>
+          </div>
+          <div class="quiz-options">
+            ${item.opts.map((o, oIdx) => `<button class="quiz-opt" onclick="ansQuiz(${idx}, ${oIdx}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="clue-note" id="qclue-${idx}">💡 ${item.clue}</div>
+        </div>
+      `).join('');
+    }
+
+    function ansQuiz(idx, oIdx, btn) {
+      const box = document.getElementById('qi-' + idx);
+      if (box.dataset.done) return;
+      box.dataset.done = '1';
+      qDone++;
+      const item = quizData[idx];
+      const btns = box.querySelectorAll('.quiz-opt');
+      btns.forEach(b => b.disabled = true);
+      if (oIdx === item.ans) {
+        btn.classList.add('correct');
+        qScore++;
+        playTone('correct');
+      } else {
+        btn.classList.add('wrong');
+        btns[item.ans].classList.add('correct');
+        playTone('wrong');
+      }
+      document.getElementById('qclue-' + idx).style.display = 'block';
+
+      const st = document.getElementById('st-m4');
+      st.textContent = `作答進度 ${qDone} / ${quizData.length}（答對 ${qScore} 題）`;
+      if (qDone === quizData.length) {
+        if (qScore >= 6) {
+          st.classList.add('done');
+          unlockBadge(4, 'Reading Comprehension');
+          document.getElementById('claimBtn').style.display = 'inline-flex';
+        } else {
+          showToast(`測驗完成（${qScore}/8），再複習一次挑戰 6 分以上拿徽章！`);
+        }
+      }
+    }
+
+    /* ========= Certificate & Confetti ========= */
+    function openCert() {
+      document.getElementById('certModal').classList.add('open');
+      launchConfetti();
+    }
+    function closeCert() {
+      document.getElementById('certModal').classList.remove('open');
+    }
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#D99B26', '#1E3A5F', '#388261', '#D4524E', '#F6C85F'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+      let f = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += 5;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        if (++f < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /* ========= Init ========= */
+    renderVocab();
+    renderFill();
+    renderScent();
+    renderSignals();
+    renderTrainFlips();
+    renderSafety();
+    renderTimeline(0);
+    renderQuiz();
+  </script>
+</body>
+</html>
